@@ -126,7 +126,7 @@ function LoginContent() {
             Sign In
           </h2>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Welcome back to Khodal Saree
+            Welcome back to E-Commerce
           </p>
         </div>
 

@@ -38,8 +38,8 @@ const sendNotification = async (userId, title, message, userEmail = null, userMo
     if (userEmail) {
       sendEmail(
         userEmail,
-        `Khodal Saree - ${title}`,
-        `Dear Customer,\n\n${message}\n\nWarm regards,\nTeam Khodal Saree`
+        `E-Commerce - ${title}`,
+        `Dear Customer,\n\n${message}\n\nWarm regards,\nTeam E-Commerce`
       );
     }
   } catch (error) {

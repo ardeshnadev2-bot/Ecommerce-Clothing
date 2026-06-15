@@ -82,7 +82,7 @@ function RegisterContent() {
             Create Account
           </h2>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Join Khodal Saree and start shopping
+            Join E-Commerce and start shopping
           </p>
         </div>
 

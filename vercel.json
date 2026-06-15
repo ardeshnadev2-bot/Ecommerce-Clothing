@@ -1,4 +1,5 @@
 {
+    "name": "E-Commerce",
     "experimentalServices": {
         "frontend": {
             "root": "frontend",

@@ -474,7 +474,7 @@ export default function Checkout() {
                 {/* QR Code */}
                 <div className="w-36 h-36 border-2 border-white bg-white rounded-lg flex items-center justify-center p-1.5 shadow-sm flex-shrink-0">
                   <img
-                    src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(`upi://pay?pa=manngondaliya123-1@okaxis&pn=Khodal Saree&am=${grandTotal}&cu=INR&tn=Order%20Payment`)}`}
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(`upi://pay?pa=manngondaliya123-1@okaxis&pn=E-Commerce&am=${grandTotal}&cu=INR&tn=Order%20Payment`)}`}
                     alt="UPI Payment QR Code"
                     className="w-full h-full object-contain"
                   />
@@ -489,7 +489,7 @@ export default function Checkout() {
                   <div className="grid grid-cols-2 gap-2 border-t pt-2 border-slate-200 dark:border-slate-800">
                     <div>
                       <span className="font-bold block text-[10px] text-slate-400 uppercase">Account Holder</span>
-                      <span className="font-semibold text-slate-850 dark:text-slate-250">Khodal Saree</span>
+                      <span className="font-semibold text-slate-850 dark:text-slate-250">E-Commerce</span>
                     </div>
                     <div>
                       <span className="font-bold block text-[10px] text-slate-400 uppercase">Bank Name</span>
@@ -510,7 +510,7 @@ export default function Checkout() {
               {/* Pay Now Button for Mobile Users */}
               <div className="pt-1">
                 <a
-                  href={`upi://pay?pa=manngondaliya123-1@okaxis&pn=Khodal%20Saree&am=${grandTotal}&cu=INR&tn=OrderPayment`}
+                  href={`upi://pay?pa=manngondaliya123-1@okaxis&pn=E-Commerce&am=${grandTotal}&cu=INR&tn=OrderPayment`}
                   className="w-full py-2.5 bg-brand-teal hover:bg-brand-teal-dark text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center justify-center space-x-2"
                 >
                   <CreditCard size={14} />
@@ -585,7 +585,7 @@ export default function Checkout() {
           <div className="space-y-2">
             <h2 className="text-2xl font-bold font-serif text-slate-850 dark:text-slate-100">Order Confirmed!</h2>
             <p className="text-xs text-slate-400">
-              Thank you for shopping at Khodal Saree. Your transaction has processed successfully.
+              Thank you for shopping at E-Commerce. Your transaction has processed successfully.
             </p>
           </div>
 

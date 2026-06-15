@@ -9,11 +9,11 @@ const generateInvoicePDF = (order, stream) => {
   doc
     .fillColor('#0D5C75') // Deep Teal
     .fontSize(24)
-    .text('Khodal Saree', 50, 45)
+    .text('E-Commerce', 50, 45)
     .fillColor('#333333')
     .fontSize(10)
     .text('Premium Dresses & Traditional Wear', 50, 75)
-    .text('Email: support@khodalsaree.com | Web: www.khodalsaree.com', 50, 90)
+    .text('Email: support@e-commerce.com | Web: www.e-commerce.com', 50, 90)
     .moveDown();
 
   // Invoice Title & Info
@@ -111,7 +111,7 @@ const generateInvoicePDF = (order, stream) => {
     .fontSize(10)
     .fillColor('#888888')
     .text('This is a computer-generated invoice. No signature is required.', 50, 700, { align: 'center' })
-    .text('Thank you for shopping with Khodal Saree!', 50, 715, { align: 'center' });
+    .text('Thank you for shopping with E-Commerce!', 50, 715, { align: 'center' });
 
   doc.end();
 };
