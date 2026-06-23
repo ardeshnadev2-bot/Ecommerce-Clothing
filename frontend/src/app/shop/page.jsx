@@ -19,6 +19,7 @@ function ShopContent() {
   // Search/Filter states
   const [keyword, setKeyword] = useState(searchParams.get('keyword') || '');
   const [category, setCategory] = useState(searchParams.get('category') || 'All');
+  const [subcategory, setSubcategory] = useState(searchParams.get('subcategory') || '');
   const [size, setSize] = useState(searchParams.get('size') || '');
   const [minPrice, setMinPrice] = useState(searchParams.get('minPrice') || '');
   const [maxPrice, setMaxPrice] = useState(searchParams.get('maxPrice') || '');
@@ -51,6 +52,7 @@ function ShopContent() {
   useEffect(() => {
     setCategory(searchParams.get('category') || 'All');
     setKeyword(searchParams.get('keyword') || '');
+    setSubcategory(searchParams.get('subcategory') || '');
   }, [searchParams]);
 
   // Fetch products when query filters change
@@ -61,7 +63,13 @@ function ShopContent() {
         let query = `/products?pageNumber=${page}&pageSize=9`;
         
         if (keyword) query += `&keyword=${encodeURIComponent(keyword)}`;
-        if (category && category !== 'All') query += `&category=${encodeURIComponent(category)}`;
+        if (category && category !== 'All') {
+          const isMensWear = category.toLowerCase().includes('men');
+          query += `&category=${encodeURIComponent(isMensWear ? "Men's Wear" : category)}`;
+          if (isMensWear && subcategory) {
+            query += `&subcategory=${encodeURIComponent(subcategory)}`;
+          }
+        }
         if (size) query += `&size=${size}`;
         if (minPrice) query += `&minPrice=${minPrice}`;
         if (maxPrice) query += `&maxPrice=${maxPrice}`;
@@ -79,7 +87,7 @@ function ShopContent() {
       }
     }
     fetchFilteredProducts();
-  }, [keyword, category, size, minPrice, maxPrice, rating, sort, page]);
+  }, [keyword, category, subcategory, size, minPrice, maxPrice, rating, sort, page]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -89,6 +97,7 @@ function ShopContent() {
   const handleResetFilters = () => {
     setKeyword('');
     setCategory('All');
+    setSubcategory('');
     setSize('');
     setMinPrice('');
     setMaxPrice('');
@@ -166,19 +175,44 @@ function ShopContent() {
           {/* Categories */}
           <div>
             <h4 className="font-semibold text-xs text-slate-400 uppercase tracking-widest mb-3">Categories</h4>
-            <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
               {categoriesList.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => { setCategory(cat); setPage(1); }}
-                  className={`block w-full text-left text-sm py-1 transition-colors ${
-                    category === cat
-                      ? 'text-brand-teal font-semibold'
-                      : 'text-slate-600 dark:text-slate-350 hover:text-brand-teal'
-                  }`}
-                >
-                  {cat}
-                </button>
+                <div key={cat}>
+                  <button
+                    onClick={() => {
+                      setCategory(cat);
+                      setSubcategory('');
+                      setPage(1);
+                    }}
+                    className={`block w-full text-left text-sm py-1 transition-colors ${
+                      category === cat
+                        ? 'text-brand-teal font-semibold'
+                        : 'text-slate-600 dark:text-slate-350 hover:text-brand-teal'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                  {cat.toLowerCase().includes('men') && category.toLowerCase().includes('men') && (
+                    <div className="pl-3 mt-1 mb-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1">
+                      {['Shirts', 'T-Shirts', 'Kurtas', 'Jeans', 'Nightwear'].map((sub) => (
+                        <button
+                          key={sub}
+                          onClick={() => {
+                            setSubcategory(subcategory === sub ? '' : sub);
+                            setPage(1);
+                          }}
+                          className={`block w-full text-left text-xs py-1 transition-colors ${
+                            subcategory === sub
+                              ? 'text-brand-teal font-semibold'
+                              : 'text-slate-500 dark:text-slate-400 hover:text-brand-teal'
+                          }`}
+                        >
+                          • {sub}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
           </div>

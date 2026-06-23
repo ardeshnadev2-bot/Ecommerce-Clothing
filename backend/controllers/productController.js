@@ -28,6 +28,10 @@ const getProducts = async (req, res) => {
       query.category = req.query.category;
     }
 
+    if (req.query.subcategory) {
+      query.subcategory = req.query.subcategory;
+    }
+
     if (req.query.brand) {
       query.brand = req.query.brand;
     }

@@ -22,6 +22,10 @@ const productSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Category is required'],
     },
+    subcategory: {
+      type: String,
+      trim: true,
+    },
     originalPrice: {
       type: Number,
       required: [true, 'Original price is required'],
