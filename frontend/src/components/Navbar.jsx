@@ -56,6 +56,16 @@ export default function Navbar() {
               Shop Collection
             </Link>
             <Link
+              href="/stylist"
+              className={`transition-colors duration-200 py-2 ${
+                isActive('/stylist') 
+                  ? 'text-brand-teal font-semibold border-b-2 border-brand-teal' 
+                  : 'text-slate-600 dark:text-slate-300 hover:text-brand-teal'
+              }`}
+            >
+              AI Stylist
+            </Link>
+            <Link
               href="/#categories"
               className="text-slate-600 dark:text-slate-300 hover:text-brand-teal py-2 transition-colors duration-200"
             >
@@ -192,6 +202,15 @@ export default function Navbar() {
               }`}
             >
               Shop Collection
+            </Link>
+            <Link
+              href="/stylist"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block px-3 py-2 rounded-md ${
+                isActive('/stylist') ? 'bg-brand-teal/10 text-brand-teal font-semibold' : 'text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              AI Stylist
             </Link>
 
             {user ? (
